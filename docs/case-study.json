@@ -1,0 +1,444 @@
+{
+  "domain": "servicescope-v1",
+  "project": "Customer Support SLA and Routing Improvement",
+  "problem": "A fictional support operation routes tickets manually and reports SLA percentages without consistently handling weekends, customer waits or reopens. Assignment can be mistaken for a customer response, and unresolved breaches can disappear from the reported denominator.",
+  "opportunity": "Make routing, ownership and SLA clock rules explicit. Use an assessable cohort that includes already-breached outstanding work, preserve clocks across hand-offs, and expose an actionable escalation queue.",
+  "scope": [
+    "Impact/urgency priority matrix and category-to-team routing",
+    "Owning-team agent assignment, transfers and an event history",
+    "First public response, customer waits, resolution, closure and reopening",
+    "Monday–Friday business-hours calculation in Asia/Kolkata",
+    "SLA denominators, escalation reporting, SQL reconciliation and validated local backups"
+  ],
+  "exclusions": [
+    "Live customers, a real support contract, external interviews or realised improvements",
+    "Production roles, SSO, multi-user permissions, email or chat delivery",
+    "Public holidays, follow-the-sun calendars, 24/7 coverage or region-specific policies",
+    "Changing priority/budgets after creation, external ticketing integrations or automated staffing decisions"
+  ],
+  "stakeholders": [
+    {
+      "role": "Support lead",
+      "need": "See breaches and unassigned work with trustworthy denominators",
+      "responsibility": "Scenario policy owner; would approve SLA definitions and routes"
+    },
+    {
+      "role": "Support agent",
+      "need": "Know the next action and remaining business-time allowance",
+      "responsibility": "Record replies, waits, resolutions and internal notes"
+    },
+    {
+      "role": "Specialist team",
+      "need": "Receive the correct category and a traceable hand-off",
+      "responsibility": "Own assigned work and preserve the original clock on transfer"
+    },
+    {
+      "role": "Customer persona",
+      "need": "Receive a response and a clear resolution path",
+      "responsibility": "Provide requested information; fictional role only"
+    },
+    {
+      "role": "Business analyst",
+      "need": "Trace service needs to policy, requirements and evidence",
+      "responsibility": "Define the process, clocks, acceptance criteria and KPI contracts"
+    }
+  ],
+  "asIs": [
+    "Capture support request",
+    "Manually choose team",
+    "Record mixed response events",
+    "Pause or reopen inconsistently",
+    "Report resolved tickets only"
+  ],
+  "toBe": [
+    "Create and classify",
+    "Route and assign owner",
+    "Record public reply",
+    "Resolve or pause for customer",
+    "Escalate / close / reopen with original budget"
+  ],
+  "requirements": [
+    {
+      "id": "SS-R01",
+      "title": "Derive priority and routing at creation",
+      "priority": "Must",
+      "need": "BN-01",
+      "acceptance": "Impact and urgency are whole values 1–3. Their sum maps to fixed priority; category maps to the owning team. No manual priority reset.",
+      "uat": ["SS-UAT-01"]
+    },
+    {
+      "id": "SS-R02",
+      "title": "Assign and transfer ownership explicitly",
+      "priority": "Must",
+      "need": "BN-01",
+      "acceptance": "Assign only an agent in the owning team. Transfer active work to a known team, clear the assignee and preserve priority, response and resolution history.",
+      "uat": ["SS-UAT-02", "SS-UAT-03"]
+    },
+    {
+      "id": "SS-R03",
+      "title": "Apply a business-hours calendar",
+      "priority": "Must",
+      "need": "BN-02",
+      "acceptance": "Count only Monday–Friday 09:00–18:00 Asia/Kolkata. Exclude weekends, include public holidays, and treat a reply exactly at the budget as met.",
+      "uat": ["SS-UAT-04", "SS-UAT-05"]
+    },
+    {
+      "id": "SS-R04",
+      "title": "Distinguish a public response from internal work",
+      "priority": "Must",
+      "need": "BN-02",
+      "acceptance": "Only an assigned agent’s recorded public reply fulfils first response. Assignment and notes do not. Retain the first reply when later replies occur.",
+      "uat": ["SS-UAT-06", "SS-UAT-07"]
+    },
+    {
+      "id": "SS-R05",
+      "title": "Pause resolution only while waiting for a customer",
+      "priority": "Must",
+      "need": "BN-02",
+      "acceptance": "Permit customer wait after a first public reply; exclude the waiting interval from resolution time. A recorded public reply resumes work. Do not reset accrued time.",
+      "uat": ["SS-UAT-08", "SS-UAT-09"]
+    },
+    {
+      "id": "SS-R06",
+      "title": "Control resolution and closure",
+      "priority": "Must",
+      "need": "BN-02",
+      "acceptance": "Resolution requires an assigned open ticket, first reply and summary. Close only a resolved ticket. Preserve the final outcome and stopped clock.",
+      "uat": ["SS-UAT-10", "SS-UAT-11"]
+    },
+    {
+      "id": "SS-R07",
+      "title": "Reopen with the original budget",
+      "priority": "Must",
+      "need": "BN-02",
+      "acceptance": "Allow reopening within seven calendar days of the latest resolution. Keep first response and accrued active resolution minutes; exclude resolved intervals.",
+      "uat": ["SS-UAT-12", "SS-UAT-13"]
+    },
+    {
+      "id": "SS-R08",
+      "title": "Keep breaches and deadlines visible",
+      "priority": "Must",
+      "need": "BN-03",
+      "acceptance": "A breach begins after budget exhaustion. Maintain the original first-response deadline and elapsed resolution allowance through waits or transfers. Escalate active unfulfilled breaches.",
+      "uat": ["SS-UAT-14", "SS-UAT-15"]
+    },
+    {
+      "id": "SS-R09",
+      "title": "Use assessable KPI denominators",
+      "priority": "Must",
+      "need": "BN-03",
+      "acceptance": "Response denominator = responded + unresponded breached; resolution denominator = final resolved/closed + active breached. Count unique reopened tickets against ever-resolved tickets.",
+      "uat": ["SS-UAT-16", "SS-UAT-17"]
+    },
+    {
+      "id": "SS-R10",
+      "title": "Save and restore a validated local workspace",
+      "priority": "Must",
+      "need": "BN-01",
+      "acceptance": "Save revisioned action history; validate domain, inputs and replay on restore. Reject stale entity versions and tampered histories before replacement.",
+      "uat": ["SS-UAT-18", "SS-UAT-19", "SS-UAT-20"]
+    },
+    {
+      "id": "SS-R11",
+      "title": "Export and reconcile service analytics",
+      "priority": "Must",
+      "need": "BN-03",
+      "acceptance": "Export row-level business-minute facts, budgets and outcome flags; neutralise formula text. Reconcile SQL aggregates against the application’s fixed baseline.",
+      "uat": ["SS-UAT-21", "SS-UAT-22"]
+    }
+  ],
+  "stories": [
+    {
+      "id": "SS-US-01",
+      "requirement": "SS-R01",
+      "actor": "Support agent",
+      "story": "As a support agent, I want to create a ticket with derived priority and category routing so that the next team and service targets are clear.",
+      "acceptance": "Impact and urgency are whole values 1–3. Their sum maps to fixed priority; category maps to the owning team. No manual priority reset."
+    },
+    {
+      "id": "SS-US-02",
+      "requirement": "SS-R02",
+      "actor": "Support lead",
+      "story": "As a support lead, I want to assign or transfer an active ticket without resetting its history so that every hand-off has accountable ownership.",
+      "acceptance": "Assign only an agent in the owning team. Transfer active work to a known team, clear the assignee and preserve priority, response and resolution history."
+    },
+    {
+      "id": "SS-US-03",
+      "requirement": "SS-R03",
+      "actor": "Support lead",
+      "story": "As a support lead, I want to calculate deadlines on the declared service calendar so that weekends do not consume a daytime service budget.",
+      "acceptance": "Count only Monday–Friday 09:00–18:00 Asia/Kolkata. Exclude weekends, include public holidays, and treat a reply exactly at the budget as met."
+    },
+    {
+      "id": "SS-US-04",
+      "requirement": "SS-R04",
+      "actor": "Support agent",
+      "story": "As a support agent, I want to record a distinct public reply so that internal activity is not mistaken for a customer response.",
+      "acceptance": "Only an assigned agent’s recorded public reply fulfils first response. Assignment and notes do not. Retain the first reply when later replies occur."
+    },
+    {
+      "id": "SS-US-05",
+      "requirement": "SS-R05",
+      "actor": "Support agent",
+      "story": "As a support agent, I want to pause and resume resolution while waiting for customer information so that active handling time is measured consistently.",
+      "acceptance": "Permit customer wait after a first public reply; exclude the waiting interval from resolution time. A recorded public reply resumes work. Do not reset accrued time."
+    },
+    {
+      "id": "SS-US-06",
+      "requirement": "SS-R06",
+      "actor": "Support agent",
+      "story": "As a support agent, I want to resolve and close only an appropriately answered ticket so that completion has a documented and valid outcome.",
+      "acceptance": "Resolution requires an assigned open ticket, first reply and summary. Close only a resolved ticket. Preserve the final outcome and stopped clock."
+    },
+    {
+      "id": "SS-US-07",
+      "requirement": "SS-R07",
+      "actor": "Support agent",
+      "story": "As a support agent, I want to reopen an eligible issue with its original allowance so that repeat issues do not manufacture a fresh SLA budget.",
+      "acceptance": "Allow reopening within seven calendar days of the latest resolution. Keep first response and accrued active resolution minutes; exclude resolved intervals."
+    },
+    {
+      "id": "SS-US-08",
+      "requirement": "SS-R08",
+      "actor": "Support lead",
+      "story": "As a support lead, I want to see breaches and original deadlines through waits and transfers so that overdue work remains visible and actionable.",
+      "acceptance": "A breach begins after budget exhaustion. Maintain the original first-response deadline and elapsed resolution allowance through waits or transfers. Escalate active unfulfilled breaches."
+    },
+    {
+      "id": "SS-US-09",
+      "requirement": "SS-R09",
+      "actor": "Support lead",
+      "story": "As a support lead, I want to report met and assessable outcomes with unique reopen counts so that outstanding failures are not hidden by a favourable denominator.",
+      "acceptance": "Response denominator = responded + unresponded breached; resolution denominator = final resolved/closed + active breached. Count unique reopened tickets against ever-resolved tickets."
+    },
+    {
+      "id": "SS-US-10",
+      "requirement": "SS-R10",
+      "actor": "Support agent",
+      "story": "As a support agent, I want to save and restore a validated local workspace so that invalid or stale action history cannot replace current work.",
+      "acceptance": "Save revisioned action history; validate domain, inputs and replay on restore. Reject stale entity versions and tampered histories before replacement."
+    },
+    {
+      "id": "SS-US-11",
+      "requirement": "SS-R11",
+      "actor": "Business analyst",
+      "story": "As a business analyst, I want to export business-minute facts and reconcile service KPIs with SQL so that reports have transparent definitions and reproducible evidence.",
+      "acceptance": "Export row-level business-minute facts, budgets and outcome flags; neutralise formula text. Reconcile SQL aggregates against the application’s fixed baseline."
+    }
+  ],
+  "uat": [
+    {
+      "id": "SS-UAT-01",
+      "requirement": "SS-R01",
+      "scenario": "All impact/urgency combinations and four categories",
+      "expected": "Priority and owning team match the declared matrix and routing rules."
+    },
+    {
+      "id": "SS-UAT-02",
+      "requirement": "SS-R02",
+      "scenario": "Assign an agent from the wrong team",
+      "expected": "The assignment is rejected without changing ownership."
+    },
+    {
+      "id": "SS-UAT-03",
+      "requirement": "SS-R02",
+      "scenario": "Transfer an active assigned ticket",
+      "expected": "Assignee clears; original priority and consumed SLA time remain."
+    },
+    {
+      "id": "SS-UAT-04",
+      "requirement": "SS-R03",
+      "scenario": "A clock crosses Friday evening and a weekend",
+      "expected": "Only Friday/ Monday service windows are counted."
+    },
+    {
+      "id": "SS-UAT-05",
+      "requirement": "SS-R03",
+      "scenario": "A first reply occurs exactly at its deadline",
+      "expected": "The response meets the SLA; one minute later breaches."
+    },
+    {
+      "id": "SS-UAT-06",
+      "requirement": "SS-R04",
+      "scenario": "Assignment and internal note before a reply",
+      "expected": "Neither event fulfils first response."
+    },
+    {
+      "id": "SS-UAT-07",
+      "requirement": "SS-R04",
+      "scenario": "Record two public replies",
+      "expected": "Only the first timestamp determines the first-response outcome."
+    },
+    {
+      "id": "SS-UAT-08",
+      "requirement": "SS-R05",
+      "scenario": "Pause after a reply and resume after a wait",
+      "expected": "Waiting interval is excluded from active resolution time."
+    },
+    {
+      "id": "SS-UAT-09",
+      "requirement": "SS-R05",
+      "scenario": "Attempt to wait before a public reply",
+      "expected": "The invalid pause is rejected."
+    },
+    {
+      "id": "SS-UAT-10",
+      "requirement": "SS-R06",
+      "scenario": "Resolve an unassigned or unanswered ticket",
+      "expected": "Resolution is rejected."
+    },
+    {
+      "id": "SS-UAT-11",
+      "requirement": "SS-R06",
+      "scenario": "Reply, resolve and close a ticket",
+      "expected": "The final outcome is retained and resolution time stops."
+    },
+    {
+      "id": "SS-UAT-12",
+      "requirement": "SS-R07",
+      "scenario": "Resolve and reopen within seven calendar days",
+      "expected": "Consumed allowance and first response are preserved; resolved time is excluded."
+    },
+    {
+      "id": "SS-UAT-13",
+      "requirement": "SS-R07",
+      "scenario": "Reopen after the seven-day boundary",
+      "expected": "The late reopen is rejected."
+    },
+    {
+      "id": "SS-UAT-14",
+      "requirement": "SS-R08",
+      "scenario": "A ticket breaches then waits for a customer",
+      "expected": "Its historical resolution breach remains in the escalation queue."
+    },
+    {
+      "id": "SS-UAT-15",
+      "requirement": "SS-R08",
+      "scenario": "Inspect an overdue first-response deadline",
+      "expected": "The original due timestamp remains visible; it is not replaced by now."
+    },
+    {
+      "id": "SS-UAT-16",
+      "requirement": "SS-R09",
+      "scenario": "Known met, pending and outstanding-breached tickets",
+      "expected": "The assessable numerator and denominator match a manual reference."
+    },
+    {
+      "id": "SS-UAT-17",
+      "requirement": "SS-R09",
+      "scenario": "A ticket is reopened multiple times",
+      "expected": "Reopen rate counts the unique ticket, not number of reopen events."
+    },
+    {
+      "id": "SS-UAT-18",
+      "requirement": "SS-R10",
+      "scenario": "Export and replay a valid action history",
+      "expected": "The materialised support workspace is identical."
+    },
+    {
+      "id": "SS-UAT-19",
+      "requirement": "SS-R10",
+      "scenario": "Repeat an action with an older ticket version",
+      "expected": "The stale update is rejected."
+    },
+    {
+      "id": "SS-UAT-20",
+      "requirement": "SS-R10",
+      "scenario": "Restore a wrong-domain or invalid history",
+      "expected": "The backup is rejected before replacement."
+    },
+    {
+      "id": "SS-UAT-21",
+      "requirement": "SS-R11",
+      "scenario": "Export a cell beginning with a spreadsheet formula",
+      "expected": "Text is neutralised while numeric durations remain numeric."
+    },
+    {
+      "id": "SS-UAT-22",
+      "requirement": "SS-R11",
+      "scenario": "Export a known support journey",
+      "expected": "Active minutes, budgets and assessable flags match hand calculations."
+    }
+  ],
+  "kpis": [
+    {
+      "name": "First-response SLA compliance",
+      "definition": "Responded within target / (responded tickets + unanswered tickets already beyond response target). Unanswered within-target work is pending assessment.",
+      "decision": "Avoid overstating compliance by excluding outstanding breaches."
+    },
+    {
+      "name": "Resolution SLA compliance",
+      "definition": "Final resolved/closed within budget / (final resolved/closed + active tickets already beyond resolution budget).",
+      "decision": "Compare completed outcomes while retaining overdue outstanding work."
+    },
+    {
+      "name": "Average active resolution hours",
+      "definition": "Mean counted resolution minutes / 60 for currently resolved/closed tickets; exclude customer-wait and resolved intervals.",
+      "decision": "Understand active handling duration without customer-wait distortion."
+    },
+    {
+      "name": "Active escalation queue",
+      "definition": "Active tickets with an outstanding first-response breach or a cumulative resolution breach.",
+      "decision": "Prioritise breaches that still need an operational action."
+    },
+    {
+      "name": "Reopen rate",
+      "definition": "Unique tickets with a reopen event / unique tickets ever resolved.",
+      "decision": "Investigate repeated issues without double-counting multiple reopen events."
+    },
+    {
+      "name": "Active backlog",
+      "definition": "New, open or pending-customer tickets in the created-date cohort.",
+      "decision": "Identify current workload and ownership gaps."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "SS-D01",
+      "decision": "Use business minutes rather than wall-clock hours",
+      "rationale": "A fictional daytime service contract should not consume its budget over weekends."
+    },
+    {
+      "id": "SS-D02",
+      "decision": "Preserve clocks through reassignment and reopening",
+      "rationale": "Ownership changes must not manufacture SLA compliance."
+    },
+    {
+      "id": "SS-D03",
+      "decision": "Include already-breached outstanding work in assessment",
+      "rationale": "Reporting only completed tickets can hide unresolved service failures."
+    },
+    {
+      "id": "SS-D04",
+      "decision": "Keep priority fixed in this version",
+      "rationale": "Changing targets safely needs a versioned reprioritisation policy; silent resets are excluded."
+    }
+  ],
+  "assumptions": [
+    "Independent portfolio case study; role needs and current-process problems are assumptions, not stakeholder interview findings.",
+    "One service calendar: Monday–Friday 09:00–18:00 Asia/Kolkata. No public-holiday exclusions or daylight-saving shifts.",
+    "Targets are assumed business-minute budgets, not industry benchmarks or legal commitments.",
+    "Only recorded public agent replies count as first response; no real message is transmitted.",
+    "Pending-customer and resolved intervals pause resolution; first response has no pause before it is fulfilled.",
+    "The seven-day reopen window is elapsed calendar time; the boundary is inclusive.",
+    "The dataset is synthetic, fixed at 30 November 2026, 17:30 IST; time advances only through a simulated action."
+  ],
+  "risks": [
+    {
+      "risk": "An invented policy is presented as a real service commitment",
+      "mitigation": "Label targets and persona needs as explicit case-study assumptions."
+    },
+    {
+      "risk": "Compliance looks good because outstanding failures are excluded",
+      "mitigation": "Publish assessable denominators and counts beside the headline percentages."
+    },
+    {
+      "risk": "Reassignment or reopening resets the clock",
+      "mitigation": "Use cumulative event intervals and executable boundary/reopen scenarios."
+    },
+    {
+      "risk": "Demo assignment constraints are mistaken for access security",
+      "mitigation": "Document that the browser demo has no authentication or production authorisation boundary."
+    }
+  ]
+}

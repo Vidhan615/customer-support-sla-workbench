@@ -1,0 +1,23 @@
+business_need,requirement_id,story_id,acceptance_scenario,implementation,test_file
+BN-01,SS-R01,SS-US-01,SS-UAT-01,src/engine.ts; src/shared.ts; src/storage.ts,src/engine.test.ts
+BN-01,SS-R02,SS-US-02,SS-UAT-02,src/engine.ts; src/shared.ts; src/storage.ts,src/engine.test.ts
+BN-01,SS-R02,SS-US-02,SS-UAT-03,src/engine.ts; src/shared.ts; src/storage.ts,src/engine.test.ts
+BN-02,SS-R03,SS-US-03,SS-UAT-04,src/engine.ts; src/shared.ts; src/storage.ts,src/engine.test.ts
+BN-02,SS-R03,SS-US-03,SS-UAT-05,src/engine.ts; src/shared.ts; src/storage.ts,src/engine.test.ts
+BN-02,SS-R04,SS-US-04,SS-UAT-06,src/engine.ts; src/shared.ts; src/storage.ts,src/engine.test.ts
+BN-02,SS-R04,SS-US-04,SS-UAT-07,src/engine.ts; src/shared.ts; src/storage.ts,src/engine.test.ts
+BN-02,SS-R05,SS-US-05,SS-UAT-08,src/engine.ts; src/shared.ts; src/storage.ts,src/engine.test.ts
+BN-02,SS-R05,SS-US-05,SS-UAT-09,src/engine.ts; src/shared.ts; src/storage.ts,src/engine.test.ts
+BN-02,SS-R06,SS-US-06,SS-UAT-10,src/engine.ts; src/shared.ts; src/storage.ts,src/engine.test.ts
+BN-02,SS-R06,SS-US-06,SS-UAT-11,src/engine.ts; src/shared.ts; src/storage.ts,src/engine.test.ts
+BN-02,SS-R07,SS-US-07,SS-UAT-12,src/engine.ts; src/shared.ts; src/storage.ts,src/engine.test.ts
+BN-02,SS-R07,SS-US-07,SS-UAT-13,src/engine.ts; src/shared.ts; src/storage.ts,src/engine.test.ts
+BN-03,SS-R08,SS-US-08,SS-UAT-14,src/engine.ts; src/shared.ts; src/storage.ts,src/engine.test.ts
+BN-03,SS-R08,SS-US-08,SS-UAT-15,src/engine.ts; src/shared.ts; src/storage.ts,src/engine.test.ts
+BN-03,SS-R09,SS-US-09,SS-UAT-16,src/engine.ts; src/shared.ts; src/storage.ts,src/engine.test.ts
+BN-03,SS-R09,SS-US-09,SS-UAT-17,src/engine.ts; src/shared.ts; src/storage.ts,src/engine.test.ts
+BN-01,SS-R10,SS-US-10,SS-UAT-18,src/engine.ts; src/shared.ts; src/storage.ts,src/engine.test.ts
+BN-01,SS-R10,SS-US-10,SS-UAT-19,src/engine.ts; src/shared.ts; src/storage.ts,src/engine.test.ts
+BN-01,SS-R10,SS-US-10,SS-UAT-20,src/engine.ts; src/shared.ts; src/storage.ts,src/engine.test.ts
+BN-03,SS-R11,SS-US-11,SS-UAT-21,src/engine.ts; src/shared.ts; src/storage.ts,src/engine.test.ts
+BN-03,SS-R11,SS-US-11,SS-UAT-22,src/engine.ts; src/shared.ts; src/storage.ts,src/engine.test.ts

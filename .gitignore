@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.vite/
+*.log
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+*.sqlite*
+results/test-results.json
+results/*.tmp
+
+# Private resume/reference documents and downloaded local workspaces
+*.pdf
+*.docx
+*workspace*.json

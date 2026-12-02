@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "source": "synthetic baseline",
+  "asOf": "2026-11-30T12:00:00.000Z",
+  "rows": 96,
+  "metrics": {
+    "tickets": 96,
+    "active": 46,
+    "pending": 12,
+    "unassigned": 12,
+    "responseAssessable": 96,
+    "responseMet": 48,
+    "resolutionAssessable": 75,
+    "resolutionMet": 47,
+    "escalated": 33,
+    "resolved": 50,
+    "averageResolutionMinutes": 919.2,
+    "everResolved": 59,
+    "reopened": 9
+  },
+  "sqliteVersion": "3.45.1"
+}

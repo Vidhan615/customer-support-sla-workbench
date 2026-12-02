@@ -1,0 +1,1 @@
+SELECT team, COUNT(*) AS tickets, SUM(is_active) AS active, SUM(is_escalated) AS escalated, SUM(is_response_met) AS response_met, SUM(is_response_assessable) AS response_assessable FROM facts GROUP BY team ORDER BY team;

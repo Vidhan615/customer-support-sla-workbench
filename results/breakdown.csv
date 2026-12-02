@@ -1,0 +1,5 @@
+team,tickets,active,escalated,response_met,response_assessable
+Billing support,24,12,12,8,24
+Identity support,24,12,0,16,24
+Order support,24,21,21,8,24
+Technical support,24,1,0,16,24
